@@ -1,0 +1,13 @@
+[package]
+name = "ti68k"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+description = "TI-68k calculator machine"
+publish = false
+
+[dependencies]
+m68k = { path = "../m68k" }
+
+[dev-dependencies]
+tifiles = { path = "../tifiles" }

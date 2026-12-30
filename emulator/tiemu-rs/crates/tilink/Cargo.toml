@@ -1,0 +1,11 @@
+[package]
+name = "tilink"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+description = "TI-68k link protocol"
+publish = false
+
+[dependencies]
+ti68k = { path = "../ti68k" }
+tifiles = { path = "../tifiles" }

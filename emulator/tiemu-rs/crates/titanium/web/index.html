@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TI-89 Titanium</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='3' width='10' height='16' rx='2' fill='%23333'/><rect x='4.500' y='2' width='7' height='4.500' fill='%23cfe0cc'/></svg>">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1b1b; color: #ddd; font: 16px system-ui, sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+  #status { position: fixed; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="calculator"></canvas>
+<p id="status">Starting the calculator…</p>
+<noscript>This calculator needs JavaScript and WebAssembly.</noscript>
+<script type="module">
+  import init from "./titanium.js";
+  init().catch((e) => {
+    document.getElementById("status").textContent = `The calculator could not start: ${e.message ?? e}`;
+  });
+</script>
+</body>
+</html>

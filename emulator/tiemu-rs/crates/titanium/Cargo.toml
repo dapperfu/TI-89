@@ -1,0 +1,36 @@
+[package]
+name = "titanium"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+description = "TI-89 Titanium in the browser and on the desktop, ported from TiEmu"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "titanium"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "persistence"] }
+gif = "0.13"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] }
+m68k = { path = "../m68k" }
+miniz_oxide = "0.8"
+serde = { version = "1", features = ["derive"] }
+ti68k = { path = "../ti68k" }
+tifiles = { path = "../tifiles" }
+tilink = { path = "../tilink" }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "persistence", "wayland", "x11"] }
+rfd = "0.18.0"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys = "0.3"
+log = "0.4"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["Document", "Element", "HtmlCanvasElement", "Window"] }

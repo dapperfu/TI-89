@@ -1,0 +1,10 @@
+[package]
+name = "m68k-oracle"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+description = "TiEmu's UAE 68000 core, built only to check the Rust interpreter against it"
+publish = false
+
+[dependencies]
+m68k = { path = "../m68k" }

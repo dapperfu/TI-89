@@ -1,0 +1,27 @@
+[package]
+name = "tiemu"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+description = "tiemu-rs desktop calculator"
+publish = false
+
+[[bin]]
+name = "tiemu-rs"
+path = "src/main.rs"
+
+[features]
+default = []
+silverlink = ["dep:rusb"]
+link-audio = ["dep:cpal"]
+
+[dependencies]
+cpal = { version = "0.15", optional = true }
+eframe = "0.38.1"
+image = "0.25.10"
+m68k = { path = "../m68k" }
+rfd = "0.18.0"
+rusb = { version = "0.9", optional = true }
+ti68k = { path = "../ti68k" }
+tifiles = { path = "../tifiles" }
+tilink = { path = "../tilink" }

@@ -1,0 +1,15 @@
+[profile.dev]
+opt-level = 1
+
+[workspace]
+resolver = "2"
+default-members = ["crates/m68k", "crates/ti68k", "crates/tifiles", "crates/tilink", "crates/tiemu", "crates/titanium"]
+members = [
+    "crates/m68k",
+    "crates/m68k-oracle",
+    "crates/ti68k",
+    "crates/tifiles",
+    "crates/tilink",
+    "crates/tiemu",
+    "crates/titanium",
+]

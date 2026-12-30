@@ -1,0 +1,10 @@
+/target
+**/*.rom
+**/*.img
+**/*.89u
+**/*.9xu
+**/*.v2u
+**/*.tib
+**/*.sav
+**/*.trstate
+/dist

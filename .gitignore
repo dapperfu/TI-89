@@ -9,3 +9,5 @@ TI89Titanium_OS.*
 # Saved calculators hold a copy of the OS.
 *.sav
 *.titanium
+# This one holds only programs.
+!docs/programs.titanium
