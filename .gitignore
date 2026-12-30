@@ -1,2 +1,11 @@
 TI89Titanium_OS.*
 **/.ipynb_checkpoints/*
+
+# TI's operating system is copyrighted: never publish it, or anything that contains it.
+*.89[uU]
+*.9[xX][uU]
+*.[vV]2[uU]
+*.[rR][oO][mM]
+# Saved calculators hold a copy of the OS.
+*.sav
+*.titanium
