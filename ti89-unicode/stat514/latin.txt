@@ -1,0 +1,81 @@
+:latin(data,mask1)
+:Prgm
+:ClrIO
+:Disp "Processing..."
+:dim(data)→d
+:If d[1]≠d[2] Then
+:4/0
+:EndIf
+:d[1]→p
+:
+:mat▶list(data)→datal
+:{}→col
+:{}→row
+:{}→yi
+:{}→yj
+:{}→yk
+:For i,1,p
+:sum(mat▶list(data[i]))→yi[i]
+:sum(mat▶list(dataᵀ[i]))→yk[i]
+:EndFor
+:mean(datal)→μ
+:summask(data,mask1)
+:tot→yj
+:yi/p→row
+:yj/p→trt
+:yk/p→col
+:ClrIO
+:Disp "ȳ[i**](rows)="
+:Disp round(row,2)
+:Disp "ȳ[*j*](trt)="
+:Disp round(trt,2)
+:Disp "ȳ[**k](cols)="
+:Disp round(col,2)
+:Disp "μ=ȳ[***]="&string(round(μ,3))
+:row-μ→α
+:trt-μ→τ
+:col-μ→β
+:p*sum(α^2)→ssrow
+:p*sum(τ^2)→sstrt
+:p*sum(β^2)→sscol
+:sum((datal-μ)^2)→sst
+:sst-ssrow-sstrt-sscol→sse
+:Pause  
+:ClrIO
+:Disp "τ="
+:Disp round(τ,3)
+:Disp "α="
+:Disp round(α,3)
+:Disp "β="
+:Disp round(β,3)
+:Pause  
+:ClrIO
+:Disp "SS[trt]="&string(approx(sstrt))
+:Disp "SS[row]="&string(approx(ssrow))
+:Disp "SS[col]="&string(approx(sscol))
+:Disp "SS[e]="&string(approx(sse))
+:Disp "SS[T]="&string(approx(sst))
+:ssrow/(p-1)→msrow
+:sstrt/(p-1)→mstrt
+:sscol/(p-1)→mscol
+:sse/((p-2)*(p-1))→mse
+:Pause  
+:ClrIO
+:Disp "MS[trt]="&string(round(mstrt,8))
+:Disp "MS[row]="&string(round(msrow,8))
+:Disp "MS[col]="&string(round(mscol,8))
+:Disp "MS[e]="&string(round(mse,8))
+:msrow/mse→frow
+:mscol/mse→fcol
+:mstrt/mse→ftrt
+:tistat.fcdf(frow,∞,p-1,(p-1)*(p-2))→prow
+:tistat.fcdf(fcol,∞,p-1,(p-1)*(p-2))→pcol
+:tistat.fcdf(ftrt,∞,p-1,(p-1)*(p-2))→ptrt
+:Pause  
+:ClrIO
+:Disp "F[trt]="&string(round(ftrt,2))&"  P[trt]="&string(round(ptrt,4))
+:Disp "F[row]="&string(round(frow,2))&"  P[row]="&string(round(prow,4))
+:Disp "F[col]="&string(round(fcol,2))&"  P[col]="&string(round(pcol,4))
+:Pause  
+:ClrIO
+:EndPrgm

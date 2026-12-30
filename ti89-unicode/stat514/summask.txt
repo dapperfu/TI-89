@@ -1,0 +1,27 @@
+:summask(data,m)
+:Prgm
+:dim(m)→d
+:d[1]→d
+:{}→tot
+:For i,1,d
+:0→tot[i]
+:EndFor
+:©ClrIO
+:mat▶list(m)→ml
+:mat▶list(data)→dl
+:For k,1,d
+:©Disp k
+:mat▶list(identity(d))→mask
+:Fill k,mask
+:©Disp mask
+:©Disp ml
+:ml=mask→mask
+:©Disp mask
+:For c,1,d*d
+:If mask[c] Then
+:dl[c]+tot[k]→tot[k]
+:EndIf
+:EndFor
+:EndFor
+:©Disp tot
+:EndPrgm

@@ -1,0 +1,4 @@
+:rotz(θ)
+:Func
+:Return [[cos(θ),¯sin(θ),0][sin(θ),cos(θ),0][0,0,1]]
+:EndFunc

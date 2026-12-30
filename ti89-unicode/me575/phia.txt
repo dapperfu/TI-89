@@ -1,0 +1,12 @@
+:φa(a,cl)
+:Func
+:Local α,i,φ,n
+:ct\poly2cof(cl,s)→α
+:list▶mat(α)→α
+:colDim(α)→n
+:newMat(n-1,n-1)→φ
+:For i,1,n
+:φ+a^(n-i) .* α[1,i]→φ
+:EndFor
+:Return φ
+:EndFunc

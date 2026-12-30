@@ -1,0 +1,101 @@
+:graeco(data,mask1,mask2)
+:Prgm
+:ClrIO
+:Disp "Processing..."
+:dim(data)→d
+:If d[1]≠d[2] Then
+:4/0
+:EndIf
+:d[1]→p
+:
+:mat▶list(data)→datal
+:{}→col
+:{}→row
+:{}→yi
+:{}→yj
+:For i,1,p
+:sum(mat▶list(data[i]))→yi[i]
+:sum(mat▶list(dataᵀ[i]))→yk[i]
+:EndFor
+:mean(datal)→μ
+:summask(data,mask1)
+:tot→yj
+:summask(data,mask2)
+:tot→yl
+:yi/p→row
+:yj/p→trt
+:yk/p→col
+:yl/p→grk
+:ClrIO
+:Disp "ȳ[i***](rows)="
+:Disp round(row,2)
+:Disp "ȳ[*j**](trt)="
+:Disp round(trt,2)
+:Pause  
+:ClrIO
+:Disp "ȳ[**k*](cols)="
+:Disp round(col,2)
+:Disp "ȳ[***l](greek)="
+:Disp round(grk,2)
+:Disp "μ=ȳ[****]="&string(round(μ,2))
+:row-μ→α
+:trt-μ→τ
+:col-μ→β
+:grk-μ→ζ
+:p*sum(α^2)→ssrow
+:p*sum(τ^2)→sstrt
+:p*sum(β^2)→sscol
+:p*sum(ζ^2)→ssgrk
+:sum((datal-μ)^2)→sst
+:sst-ssrow-sstrt-sscol-ssgrk→sse
+:Pause  
+:ClrIO
+:Disp "τ="
+:Disp round(τ,3)
+:Disp "α="
+:Disp round(α,3)
+:Pause  
+:ClrIO
+:Disp "β="
+:Disp round(β,3)
+:Disp "ζ="
+:Disp round(ζ,3)
+:Pause  
+:ClrIO
+:Disp "SS[row]="&string(approx(ssrow))
+:Disp "SS[col]="&string(approx(sscol))
+:Disp "SS[trt]="&string(approx(sstrt))
+:Disp "SS[grk]="&string(approx(ssgrk))
+:Pause  
+:ClrIO
+:Disp "SS[e]="&string(approx(sse))
+:Disp "SS[T]="&string(approx(sst))
+:ssrow/(p-1)→msrow
+:sstrt/(p-1)→mstrt
+:sscol/(p-1)→mscol
+:ssgrk/(p-1)→msgrk
+:sse/((p-3)*(p-1))→mse
+:Pause  
+:ClrIO
+:Disp "MS[row]="&string(approx(msrow))
+:Disp "MS[col]="&string(approx(mscol))
+:Disp "MS[trt]="&string(approx(mstrt))
+:Disp "MS[grk]="&string(approx(msgrk))
+:Disp "MS[e]  ="&string(approx(mse))
+:msrow/mse→frow
+:mscol/mse→fcol
+:mstrt/mse→ftrt
+:msgrk/mse→fgrk
+:tistat.fcdf(frow,∞,p-1,(p-1)*(p-3))→prow
+:tistat.fcdf(fcol,∞,p-1,(p-1)*(p-3))→pcol
+:tistat.fcdf(ftrt,∞,p-1,(p-1)*(p-3))→ptrt
+:tistat.fcdf(fgrk,∞,p-1,(p-1)*(p-3))→pgrk
+:Pause  
+:ClrIO
+:Disp "F[row]="&string(round(frow,2))&"  P[row]="&string(round(prow,4))
+:Disp "F[col]="&string(round(fcol,2))&"  P[col]="&string(round(pcol,4))
+:Disp "F[trt]="&string(round(ftrt,2))&"  P[trt]="&string(round(ptrt,4))
+:Disp "F[grk]="&string(round(fgrk,2))&"  P[grk]="&string(round(pgrk,4))
+:Pause  
+:ClrIO
+:EndPrgm

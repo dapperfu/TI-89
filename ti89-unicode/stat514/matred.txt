@@ -1,0 +1,25 @@
+:matred(m,nx,ny)
+:Func
+:Local x,y,i,j,stx,sty,ex,ey,m2
+:rowDim(m)→y
+:colDim(m)→x
+:©Disp {y/ny,x/nx}:Pause 
+:newMat(y/ny,x/nx)→m2
+:For i,1,x/nx
+:For j,1,y/ny
+:i*nx-(nx-1)→sty
+:(i+1)*nx-nx→ey
+:j*ny-(ny-1)→stx
+:(j+1)*ny-ny→ex
+:sum(mat▶list(subMat(m,stx,sty,ex,ey)))→m2[j,i]
+:©ClrIO
+:©Disp {x/nx,y/ny}
+:©Disp {stx,sty,ex,ey}
+:©Disp subMat(fa,sty,stx,ex,ey)
+:©Disp m2[j,i]
+:©Pause 
+:EndFor
+:EndFor
+:©Disp m2ᵀ
+:Return m2
+:EndFunc

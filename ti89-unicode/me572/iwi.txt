@@ -1,0 +1,19 @@
+:iwi(i1ri,i1wi1,qd,t)
+:Prgm
+:Local i1wi1,qd,e,j,iri1,t
+:Try
+:If colDim(i1wi1)=3 Then
+:i1wi1ᵀ→i1wi1
+:EndIf
+:Else
+:[[0,0,0]]ᵀ→i1wi1
+:EndTry
+:[[0,0,1]]ᵀ→e
+:If t="r" Then
+:0→j
+:Else
+:1→j
+:EndIf
+:i1riᵀ*(i1wi1+qd*e*(1-j))→w
+:
+:EndPrgm

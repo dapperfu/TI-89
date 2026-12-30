@@ -1,0 +1,354 @@
+:me365()
+:Prgm
+:Disp ""
+:ClrIO
+:Lbl top
+:Toolbar
+:Title "Quit",quit
+:Title "Cal."
+:Item "Def.",def
+:Item "Hysteresis",hy
+:Item "Resolution",res
+:Title "ADC"
+:Item "Prob.",pro
+:Item "Q",q
+:Item "V→Q",vtq
+:Item "Q→V",qtv
+:Item "T[a],F,n",tfn
+:Item "True Input",ti
+:Item "MinBitsNeeded",mbn
+:Title "Stat."
+:Item "Gauss",gauss
+:Item "μ & σ",mx
+:Item "pdf",pdf
+:Item "C.I.",ci
+:Item "Prop. of Err",prop
+:Item "Least²",ls
+:Title "Sys."
+:Item "𝑑 & ∫",id
+:Item "y[ss]",yss
+:Item "y[trans]",yt
+:Title "ODE"
+:Item "1st & 2nt",fso
+:Item "Characteristics",cha
+:Item "1st ID",fid
+:Item "2nt ID",sid
+:Item "2nt ID,2",sidt
+:Title "FLO"
+:Item "Filters",fil
+:Item "Loading",loa
+:Item "Op-Amp",oa
+:Item "Reduce Loading",rl
+:Title "Per."
+:Item "Frequency",frequ
+:Item "A[k] & B[k]",akbk
+:Item "M[k] & θ[k]",mkθk
+:Item "M[k] & ψ[k]",mkyk
+:Item "Complex Form",comfo
+:Item "Complex Form",comfo2
+:Item "Amp. Spectra",asps
+:Item "Odd & Even",oe
+:Title "StrainG"
+:Item "Equation",sge
+:EndTBar
+:©©©©©©©©©
+:Lbl tx
+:ClrIO
+:
+:Goto top
+:©©©©©©©©©
+:Lbl sge
+:ClrIO
+:Disp "(Z1*Z3-Z2*Z4)/","((Z1+Z4)(Z2+Z3))"
+:Goto top
+:©
+:Lbl oe
+:ClrIO
+:Disp "Odd: No cos() Terms"
+:Disp "Even: No sin() Terms"
+:Goto top
+:©
+:Lbl comfo2
+:ClrIO
+:Disp "|c[k]|=1/2*M[k]"
+:Disp "∠c[k]=¯θ[k]"
+:Disp "2*real(c[k])"
+:Disp "¯2*imag(c[k])"
+:Goto top
+:©
+:Lbl comfo
+:ClrIO
+:Disp "x(t)=c[0]+","Σ(c[k]*ℯ^(𝒊kωt),k,1,∞)+","Σ(c[k]*ℯ^(𝒊kωt),k,¯1,¯∞)"
+:Disp "c[k]=1/T*∫(x*ℯ^(¯𝒊kωt),t)"
+:Goto top
+:©
+:Lbl asps
+:ClrIO
+:Disp "Amplitude & Phase Spectra"
+:Disp "M[k] vs. ω[k]=k*ω[1]"
+:Disp "&"
+:Disp "θ[k] vs. ω[k]=k*ω[1]"
+:Disp "θ[k] is in the range of","±π NOT ±π/2"
+:Goto top
+:©
+:Lbl mkyk
+:
+:ClrIO
+:Disp "x(t)=A[0]/2+","Σ(M[k]*sin(k*ω1*t+ψ[k])"
+:Disp "M[k]=√(A[k]²+B[k]²)"
+:Disp "ψ[k]=tan⁻¹(A[k]/B[k])"
+:Disp "A[k]=M[k]*sin(ψ[k])"
+:Disp "B[k]=M[k]*cos(ψ[k])"
+:Goto top
+:©
+:Lbl mkθk
+:ClrIO
+:Disp "x(t)=→A[0]/2+","Σ(M[k]*cos(k*ω1*t-θ[k])"
+:Disp "M[k]=√(A[k]²+B[k]²)"
+:Disp "θ[k]=tan⁻¹(B[k]/A[k])"
+:Disp "A[k]=M[k]*cos(θ[k])"
+:Disp "B[k]=M[k]*sin(θ[k])"
+:Goto top
+:©
+:Lbl akbk
+:ClrIO
+:Disp "x(t)=","A[0]/2+Σ(A[k]*cos(k*ω1*t)","      +Σ(B[k]*sin(k*ω1*t)"
+:Disp "A[0]=2/T*∫(x)"
+:Disp "A[k]=2/T*∫(x*cos(k*ω1*t)"
+:Disp "B[k]=2/T*∫(x*sin(k*ω1*t)"
+:Goto top
+:©
+:Lbl frequ
+:ClrIO
+:Disp "Fundamental Frequency:"
+:Disp "ω[1]=2π*f[1]=2π/T"
+:Disp "k^th requency"
+:Disp "ω[k]=2πk*f[1]=2πk/T"
+:Goto top
+:©
+:Lbl rl
+:ClrIO
+:Disp "Passive:choose R2>>R1"
+:Disp "Active: Use Volt follower"
+:Goto top
+:©
+:Lbl oa
+:ClrIO
+:Disp "High→Z[out],Low→Z[in]"
+:Disp "A→very large,1ᴇ5V/V"
+:Disp "Input impedance is just","R[in]"
+:Goto top
+:©
+:Lbl loa
+:ClrIO
+:Disp "L[i,i+1]=Z[in,i+1]/","(Z[in,i+1]+Z[out,i])"
+:Disp "Z[in]→Look in"
+:Disp "Z[out]→Look from out"
+:Disp "Short all V"
+:Goto top
+:©
+:Lbl fil
+:ClrIO
+:Disp "LP=K/(1+𝒊RCω)"
+:Disp "HP=RC𝒊ω/(1+𝒊RCω)"
+:Disp "BP=LP*HP"
+:Disp "BS=LP+HP"
+:Disp "ω[c]=1/τ 1st order"
+:Goto top
+:©
+:Lbl sidt
+:ClrIO
+:Disp "T[rise]=(π-β)/ω[d]"
+:Disp "β=tan⁻¹(√(1-ζ²)/(ζ))"
+:Disp "%OS=100*ℯ^(¯π*ζ/√(1-ζ²))"
+:Disp "2% T[s]=4/(ζ*ω[n])"
+:Disp "1% T[s]=5/(ζ*ω[n])"
+:Goto top
+:©
+:Lbl sid
+:ClrIO
+:Disp "T[d]=2π/ω[d]"
+:Disp "ω[d]=ω[n]√(1-ζ²)"
+:Disp "ζ=ln((yi-yf)/(y[i+n]-yf))","             *1/(2*π*n)"
+:Disp "ζ=1/π*ln((yf-y0)/OS)"
+:Disp "OS=Peak[1]-yf"
+:Goto top
+:©
+:Lbl fid
+:ClrIO
+:Disp "y=yf+(y0-yf)ℯ^(¯t/τ)"
+:Disp "ln((yf-y0)/(yf-y)), m=τ⁻¹"
+:Disp "0≤φ≤¯90"
+:Goto top
+:©
+:Lbl cha
+:ClrIO
+:Disp "Peak @ ω[res]"
+:Disp "ω[res]=√(1+2ζ^2)*ω[n]"
+:Disp "if ζ>1/2, no peak"
+:Disp "If K>0"
+:Disp "φ=¯tan⁻¹(2ζω[n]ω/","              (ω[n]²-ω²))"
+:Goto top
+:©
+:Lbl fso
+:ClrIO
+:Disp "τ*y'+y=K*x"
+:Disp "y''/ω^2+2*ζ*y'/ω+y=K*x"
+:Disp "y=y[ss]+y[transient]"
+:Disp "Roll off=20dB*order"
+:Goto top
+:©
+:Lbl yt
+:ClrIO
+:
+:Goto top
+:©
+:Lbl yss
+:ClrIO
+:Disp "x(t)=A*sin(ωt)"
+:Disp "x(t)=ℯ^(𝒊ωt)"
+:Disp "y(t)=T1*ℯ^(𝒊ωt)"
+:Disp "Solve for T1"
+:Disp "y[ss]=A|T1|*sin(ωt+∠T1)"
+:Goto top
+:©
+:Lbl id
+:ClrIO
+:Disp "𝑑(ℯ^(𝒊ωt))/𝑑t=𝒊ωℯ^(𝒊ωt)"
+:Disp "∫(ℯ^(𝒊ωt))=1/(𝒊ω)"
+:Goto top
+:©
+:Lbl ls
+:ClrIO
+:Disp "y=Aa+n"
+:Disp "f=a0+a1*x"
+:Disp "Derivate w/each var"
+:Disp "Dev in fit"
+:Disp "σ[n]=1/[N-2]*Σ(n[i])²"
+:Disp "2° of free"
+:Disp "v=N-2"
+:Goto top
+:©
+:Lbl prop
+:ClrIO
+:Disp "y=f(a,b)"
+:Disp "a±Δa,b±Δb,c±Δc"
+:Disp ""
+:Disp "ȳ=f(a,b)"
+:Disp "Δy=√((δfδa/δa)²+(δfΔb/δb)²"
+:Disp "y=ȳ±Δy"
+:Goto top
+:©
+:Lbl ci
+:ClrIO
+:Disp "Confidence Interval"
+:Disp "s[x̄]=s[x]/√(N)"
+:Disp "σ[x̄]=σ[x]/√(N)"
+:Disp "N>60 - Normal"
+:Disp "μ±z[n]*σ[x] | x̄±z[n]*s[x]"
+:Disp "N<60 - Student T"
+:Disp "μ±t[v]*σ[x] | x̄±t[v]*s[x]"
+:Disp "v=N-1"
+:Goto top
+:©
+:Lbl pro
+:ClrIO
+:Disp "Aliasing"
+:Disp "f[s]>2*f[highest]"
+:Disp "f[c]<<f[s]/2"
+:Goto top
+:©
+:Lbl qtv
+:ClrIO
+:Disp "C*Q+Offset=V"
+:Goto top
+:©
+:Lbl vtq
+:ClrIO
+:Disp "C=(V[in]-VADC[min]*2^n/","           (Nominal Span)"
+:Goto top
+:©
+:Lbl res
+:ClrIO
+:Disp "Out. Dev. Res.=ΔO"
+:Disp "Resolution=ΔI"
+:Disp "K=Sensitivity=Slope"
+:Disp "ΔI=ΔO/K"
+:Goto top
+:©
+:Lbl hy
+:ClrIO
+:Disp "max hysteresis="
+:Disp "max(|O[inc]-O[dec]|)/","           (O[max]-O[min]"
+:Goto top
+:©
+:Lbl def
+:ClrIO
+:Disp "Out=K*In+B"
+:Disp "K=slope=Sensitivity"
+:Disp "B=y-intercept=Bias"
+:Disp "Non-Lin=line - data"
+:Disp "max nonlin%=max(|K*I+B-O/"
+:Disp "            max(O)-min(O)"
+:Goto top
+:©
+:Lbl pdf
+:ClrIO
+:Disp "p(x)==PDF"
+:Disp "1=∫(p(x),x,¯∞,∞)"
+:Disp "μ=∫(x*p(x),x,¯∞,∞)"
+:Disp "Prob btw a & b is:"
+:Disp "∫(p(x),x,a,b)"
+:Goto top
+:©
+:Lbl ti
+:ClrIO
+:Disp "Nominal range"
+:Disp "¯x to x"
+:Disp "True range"
+:Disp "¯x to (x-Q)"
+:Goto top
+:©
+:Lbl gauss
+:ClrIO
+:Disp "p(x)=1/(σ*√(2*π))*","      ℯ^((x-μ)^2/(2*σ^2))"
+:Goto top
+:©
+:Lbl mx
+:ClrIO
+:Disp "E[g(x)]=∫(g(x)*p(x))"
+:Disp "μ=x̄=1/N*Σ(X[i])"
+:Disp "σ[x]²=1/N*Σ(x-μ)^2"
+:Disp "S[x]²=1/(N-1)*Σ(x-x̄)^2"
+:
+:Goto top
+:©
+:Lbl mbn
+:ClrIO
+:Disp "Calc. Min Bits needed"
+:Disp "Resolution=Nom.Span/2^n"
+:Disp "Round Up"
+:Goto top
+:©
+:Lbl tfn
+:ClrIO
+:Disp "t[a]≤1/(2^n*π*f)"
+:Disp "f≤1/(2^n*π*t[a])"
+:Disp "2^n≤1/(f*π*t[a])"
+:Disp "Do not round bits"
+:Goto top
+:©
+:Lbl q
+:ClrIO
+:Disp "Q=Nominal Span/2^n"
+:Disp "Q=True Span/(2^n-1)"
+:Disp "Max.Q Err=Q/2"
+:Goto top
+:©
+:Lbl quit
+:ClrIO
+:ClrDraw
+:ClrGraph
+:setGraph("Axes","On")
+:DispHome
+:EndPrgm

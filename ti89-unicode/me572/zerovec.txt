@@ -1,0 +1,4 @@
+:zerovec(x)
+:Func
+:
+:EndFunc

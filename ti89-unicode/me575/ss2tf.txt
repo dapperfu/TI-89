@@ -1,0 +1,7 @@
+:ss2tf(a,b,c)
+:Func
+:Local n,x
+:colDim(a)→n
+:c*(s*identity(n)-a)^(¯1)*b→x
+:Return x[1,1]
+:EndFunc

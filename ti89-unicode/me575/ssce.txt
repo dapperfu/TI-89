@@ -1,0 +1,8 @@
+:ssce(a)
+:Func
+:© state space characteristic equation
+:If colDim(a)≠rowDim(a) Then
+:Return "A matrix is not square"
+:EndIf
+:Return expand(det(identity(colDim(a))*s-a))
+:EndFunc

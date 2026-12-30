@@ -1,0 +1,6 @@
+:cc(a,b)
+:Prgm
+:Local w1,w2,t1,t1inv
+:wc(a,b)→w1
+:wcinv(a)→w2
+:EndPrgm

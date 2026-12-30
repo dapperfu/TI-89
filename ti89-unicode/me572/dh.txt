@@ -1,0 +1,11 @@
+:dh(θ,d,a,α)
+:Func
+:Local θ,d,a,α,x
+:© θ Rotation about Z[i] from X[i-1] to X[i] (ccw)
+:© d Distance from origin of i frame along Z[i-1] to intersection of X[i] with Z[i-1]
+:© a Distance along common normal on X[i].
+:© α Rotation (twist) about Xi from Z[i-1] to Z[i]. (ccw)
+:© 
+:[[cos(θ),¯sin(θ)*cos(α),sin(θ)*sin(α),a*cos(θ)][sin(θ),cos(θ)*cos(α),¯cos(θ)*sin(α),a*sin(θ)][0,sin(α),cos(α),d][0,0,0,1]]→x
+:Return x
+:EndFunc

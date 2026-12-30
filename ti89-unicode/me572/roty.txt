@@ -1,0 +1,4 @@
+:roty(θ)
+:Func
+:Return [[cos(θ),0,sin(θ)][0,1,0][¯sin(θ),0,cos(θ)]]
+:EndFunc

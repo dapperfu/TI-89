@@ -1,0 +1,23 @@
+:arbrot(x,y,z,φ,t)
+:Func
+:©Arbitrary Axis
+:Local α,β,φ,l,v
+:©Normalize
+:√(x^2+y^2+z^2)→l
+:x/l→x
+:y/l→y
+:z/l→z
+:© sin⁻¹(y/(√(y^2+z^2)))→α
+:If z=0 and y=0 Then
+:0→α
+:Else
+:R▶Pθ(z,y)→α
+:EndIf
+:cos⁻¹(√(y^2+z^2))→β
+:1-cos(φ)→v
+:If t=1 Then
+:Return rotx(¯α)*roty(β)*rotz(φ)*roty(¯β)*rotx(α)
+:Else
+:Return [[x^2*v+cos(φ),x*y*v-z*sin(φ),x*z*v+y*sin(φ)][x*y*v+z*sin(φ),y^2*v+cos(φ),y*z*v-x*sin(φ)][x*z*v-y*sin(φ),y*z*v+x*sin(φ),z^2*v+cos(φ)]]
+:EndIf
+:EndFunc

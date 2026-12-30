@@ -1,0 +1,9 @@
+:manip(j)
+:Prgm
+:local n,jtop,b,binv,φ,r,ax,by,cz,β
+:© Manipulability
+:min({colDim(j),3})→n
+:subMat(j,1,1,n,n)→jtop
+:jtop*jtopᵀ→b
+:manip2(b)
+:EndPrgm

@@ -1,0 +1,66 @@
+:block(data)
+:Prgm
+:ClrIO
+:Disp "Processing..."
+:dim(data)→d
+:d[1]→a
+:d[2]→b
+:
+:mat▶list(data)→datal
+:{}→col
+:{}→row
+:{}→yi
+:{}→yj
+:{}→yk
+:For i,1,a
+:sum(mat▶list(data[i]))→yi[i]
+:EndFor
+:For i,1,b
+:sum(mat▶list(dataᵀ[i]))→yk[i]
+:EndFor
+:mean(datal)→μ
+:yi/b→row
+:yk/a→col
+:ClrIO
+:Disp "ȳ[i*](rows/trt)="
+:Disp round(row,2)
+:Disp "ȳ[*j](cols/blck)="
+:Disp round(col,2)
+:Disp "μ=ȳ[**]="&string(round(μ,2))
+:row-μ→τ
+:col-μ→β
+:b*sum(τ^2)→ssrow
+:a*sum(β^2)→sscol
+:sum((datal-μ)^2)→sst
+:sst-ssrow-sscol→sse
+:Pause  
+:ClrIO
+:Disp "τ="
+:Disp round(τ,3)
+:Disp "β="
+:Disp round(β,3)
+:Pause  
+:ClrIO
+:Disp "SS[trt]="&string(approx(ssrow))
+:Disp "SS[blk]="&string(approx(sscol))
+:Disp "SS[e]="&string(approx(sse))
+:Disp "SS[T]="&string(approx(sst))
+:ssrow/(a-1)→msrow
+:sscol/(b-1)→mscol
+:sse/((a-1)*(b-1))→mse
+:Pause  
+:ClrIO
+:Disp "MS[trt]="&string(approx(msrow))
+:Disp "MS[blck]="&string(approx(mscol))
+:Disp "MS[e]="&string(approx(mse))
+:msrow/mse→frow
+:mscol/mse→fcol
+:tistat.fcdf(frow,∞,a-1,(a-1)*(b-1))→prow
+:tistat.fcdf(fcol,∞,b-1,(a-1)*(b-1))→pcol
+:Pause  
+:ClrIO
+:Disp "F[trt]="&string(round(frow,2))&"  P[trt]="&string(round(prow,4))
+:Disp "F[col]="&string(round(fcol,2))&"  P[col]="&string(round(pcol,4))
+:Pause  
+:ClrIO
+:EndPrgm
