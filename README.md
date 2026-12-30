@@ -33,7 +33,17 @@ Run the programs in your browser with the **[TI-89 Titanium emulator](https://da
 
 The calculator's memory is kept in your browser, so you only set it up once.
 
-The source is in [emulator](emulator/), a Rust port of TiEmu under the GPL (version 2 or later).
+[programs.titanium](docs/programs.titanium) bundles every program, function and unit in this repository into one file, with no operating system. The emulator opens it directly.
+
+### Building the emulator
+
+The source is in [emulator](emulator/), a Rust port of TiEmu under the GPL (version 2 or later). To run it on the desktop, put ```TI89Titanium_OS.89u``` in the top folder of this repository, then:
+
+```bash
+make -C emulator run
+```
+
+```make build``` only compiles it, ```make web``` rebuilds the browser version in [docs](docs/), and ```make bundle``` repacks the programs.
 
 ## Reading the programs
 
