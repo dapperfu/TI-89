@@ -380,7 +380,10 @@ impl App {
         let mut session = self.session.borrow_mut();
         let emu = &mut session.emu;
         self.batch.ams = !emu.is_pedrom;
-        if self.batch.ams && self.replacement.is_none() && !self.programs.is_empty() && emu.idle() {
+        let waiting = self.batch.ams && self.replacement.is_none() && !self.programs.is_empty();
+        if waiting && !emu.idle() {
+            emu.interrupt_if_stuck();
+        } else if waiting {
             // A new OS starts on its APPS desktop. Programs arrive, and run, on the home screen.
             if !std::mem::replace(&mut self.homed, true) {
                 emu.tap(&[Key::Home]);
@@ -442,7 +445,7 @@ impl App {
             // A batch reports once, not for every program.
             if self.batch.left() > 0 && self.programs.is_empty() {
                 match event {
-                    LinkEvent::Sent(_) => self.batch.sent += 1,
+                    LinkEvent::Sent(_) | LinkEvent::Kept(_) => self.batch.sent += 1,
                     LinkEvent::Failed(why) => {
                         // A calculator that does not answer will not answer the next one either.
                         if why.contains("did not answer") {
@@ -467,6 +470,9 @@ impl App {
             }
             match event {
                 LinkEvent::Sent(name) => self.say(format!("Sent {name}")),
+                LinkEvent::Kept(name) => {
+                    self.complain(format!("{name}: already in the archive. Delete that one to replace it."));
+                }
                 LinkEvent::Failed(why) => self.complain(why),
                 LinkEvent::Received(bytes) => {
                     let name = received_name(&bytes);

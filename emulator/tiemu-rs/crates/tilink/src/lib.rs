@@ -231,6 +231,12 @@ impl Transfer {
             }
             Ok(Some((packet, used))) => {
                 self.inbox.drain(..used);
+                if packet.command == SKP {
+                    // The calculator waits for this before it listens again.
+                    for byte in short(machine_id(self.model), ACK) {
+                        port.write(byte);
+                    }
+                }
                 self.accept(packet)
             }
         }

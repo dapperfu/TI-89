@@ -230,3 +230,72 @@ fn ams_takes_a_batch_right_after_boot() {
     let sent = emu.events.iter().filter(|e| matches!(e, LinkEvent::Sent(_))).count();
     assert_eq!(sent, names.len());
 }
+
+/// AMS keeps an archived variable and must still take the next file.
+#[test]
+fn ams_keeps_an_archived_variable_and_goes_on() {
+    let Some(mut emu) = ams() else { return };
+    let file = |name: &str| {
+        tifiles::write(&tifiles::Document::Variables {
+            model: tifiles::Model::Ti89t,
+            comment: String::new(),
+            entries: vec![tifiles::Variable {
+                folder: "main".into(),
+                name: name.into(),
+                kind: 0x0c,
+                attr: 3,
+                data: [vec![0, 4], vec![0], b"ok".to_vec(), vec![0, 0x2d]].concat(),
+            }],
+        })
+    };
+    for name in ["one", "one", "two"] {
+        emu.send_file(&file(name), name).unwrap();
+    }
+    emu.run_ms(20_000.0);
+    let seen: Vec<_> = emu
+        .events
+        .iter()
+        .map(|e| match e {
+            LinkEvent::Sent(n) => format!("sent {n}"),
+            LinkEvent::Kept(n) => format!("kept {n}"),
+            _ => "failed".into(),
+        })
+        .collect();
+    assert_eq!(seen, ["sent one", "kept one", "sent two"]);
+}
+
+/// A page closed during a transfer saves a calculator that waits for the rest of it.
+#[test]
+fn ams_recovers_from_a_transfer_cut_short() {
+    let Some(mut emu) = ams() else { return };
+    let file = |name: &str| {
+        tifiles::write(&tifiles::Document::Variables {
+            model: tifiles::Model::Ti89t,
+            comment: String::new(),
+            entries: vec![tifiles::Variable {
+                folder: "main".into(),
+                name: name.into(),
+                kind: 0x0c,
+                attr: 0,
+                data: [vec![0x0f, 0xa4], vec![0], vec![b'a'; 4001], vec![0, 0x2d]].concat(),
+            }],
+        })
+    };
+    emu.send_file(&file("cut"), "cut").unwrap();
+    emu.run_ms(150.0);
+    assert!(emu.events.is_empty(), "the transfer must still be running");
+    let mut emu = Emu::import(&emu.export()).unwrap();
+    emu.run_ms(10_000.0);
+    assert!(!emu.idle(), "the calculator still waits for the sender");
+    let mut waited = 0;
+    while !emu.idle() {
+        emu.interrupt_if_stuck();
+        emu.run_ms(10.0);
+        waited += 10;
+        assert!(waited < 60_000, "still stuck");
+    }
+    emu.send_file(&file("next"), "next").unwrap();
+    emu.run_ms(5000.0);
+    dump(&mut emu, "recovered");
+    assert!(matches!(&emu.events[..], [LinkEvent::Sent(name)] if name == "next"));
+}

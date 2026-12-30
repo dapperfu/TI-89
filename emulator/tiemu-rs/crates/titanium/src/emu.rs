@@ -4,7 +4,7 @@ use std::collections::VecDeque;
 
 use m68k::Core;
 use ti68k::{Hardware, Key, Machine, Model};
-use tilink::{Port, Status, Transfer};
+use tilink::{LinkError, Port, Status, Transfer};
 
 use crate::typing;
 
@@ -41,9 +41,20 @@ impl Port for LinkPort<'_> {
     }
 }
 
+/// AMS starts in about 8 seconds.
+const STUCK_MS: u32 = 15_000;
+
+/// AMS refuses to overwrite a variable that is in the archive.
+const IN_ARCHIVE: u8 = 5;
+
+/// After a refusal AMS misses a request that comes at once. 20 ms was enough in tests.
+const REFUSAL_REST_MS: u32 = 200;
+
 /// Outcome of a link transfer.
 pub enum LinkEvent {
     Sent(String),
+    /// An archived variable of this name exists, so the calculator kept that one.
+    Kept(String),
     Received(Vec<u8>),
     Failed(String),
 }
@@ -72,9 +83,13 @@ pub struct Emu {
     /// Climbs while the processor sleeps and drops quickly while it works. An OS that waits for
     /// keys still wakes for its timers, so a plain count of sleeping milliseconds would not do.
     idle_ms: u32,
+    /// How long it has been since the calculator last waited for input.
+    busy_ms: u32,
     carry: f64,
     link: Option<Link>,
     outbox: VecDeque<(tifiles::Document, String)>,
+    /// Leave the link alone for this long.
+    link_rest_ms: u32,
     pub events: Vec<LinkEvent>,
     rewind: VecDeque<(u64, Vec<u8>)>,
     rewind_ms: u32,
@@ -139,9 +154,11 @@ impl Emu {
             pressed_at: Vec::new(),
             now_ms: 0,
             idle_ms: 0,
+            busy_ms: 0,
             carry: 0.0,
             link: None,
             outbox: VecDeque::new(),
+            link_rest_ms: 0,
             events: Vec::new(),
             rewind: VecDeque::new(),
             rewind_ms: 0,
@@ -195,6 +212,7 @@ impl Emu {
         } else {
             self.idle_ms.saturating_sub(20)
         };
+        self.busy_ms = if self.idle() { 0 } else { self.busy_ms.saturating_add(1) };
         self.rewind_ms += 1;
         if self.rewind_ms >= REWIND_EVERY_MS {
             self.rewind_ms = 0;
@@ -205,6 +223,17 @@ impl Emu {
     /// The calculator has been waiting for input for a while and nothing else is going on.
     pub fn idle(&self) -> bool {
         self.idle_ms >= 500 && self.link.is_none() && self.outbox.is_empty() && !self.typing()
+    }
+
+    /// Press ON and ESC if the calculator has been busy for far longer than an OS takes to start.
+    ///
+    /// Memory saved in the middle of a transfer comes back waiting for a sender that is gone.
+    pub fn interrupt_if_stuck(&mut self) {
+        if self.busy_ms > STUCK_MS {
+            self.busy_ms = 0;
+            self.tap(&[Key::On]);
+            self.tap(&[Key::Escape]);
+        }
     }
 
     /// Execute exactly one instruction, for the debugger.
@@ -383,6 +412,10 @@ impl Emu {
     }
 
     fn pump_link(&mut self) {
+        if self.link_rest_ms > 0 {
+            self.link_rest_ms -= 1;
+            return;
+        }
         if self.link.is_none() {
             let Some((doc, name)) = self.outbox.pop_front() else {
                 // Nobody is listening, so bytes go out on an unplugged wire.
@@ -423,6 +456,12 @@ impl Emu {
                 };
                 self.link = None;
                 self.events.push(event);
+            }
+            Status::Failed(LinkError::Rejected(IN_ARCHIVE)) => {
+                let name = std::mem::take(&mut link.name);
+                self.link = None;
+                self.events.push(LinkEvent::Kept(name));
+                self.link_rest_ms = REFUSAL_REST_MS;
             }
             Status::Failed(e) => {
                 let text = format!("{}: transfer failed ({e:?})", link.name);

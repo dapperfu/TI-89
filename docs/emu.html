@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TI-89 Titanium emulator</title>
+<style>
+  :root { --gold: #cfb991; --field: #ddb945; --rush: #daaa00; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; grid-template: auto minmax(0, 1fr) / 310px minmax(0, 1fr); background: #1b1b1b; color: #ddd; font: 16px/1.5 "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, sans-serif; }
+  nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 12px 24px; background: #000; border-bottom: 3px solid var(--gold); }
+  nav b { color: #fff; margin-right: auto; }
+  a { color: var(--gold); }
+  nav a { text-decoration: none; font-weight: 600; }
+  a:hover { color: #fff; }
+  :focus-visible { outline: 3px solid var(--rush); outline-offset: 2px; }
+  aside { overflow: auto; padding: 22px 24px; background: #111; }
+  h1 { font: 700 22px/1.2 "Franklin Gothic Medium", "Libre Franklin", "Arial Narrow", system-ui, sans-serif; color: #fff; margin: 0 0 14px; }
+  ol { padding-left: 20px; margin: 0; }
+  li { margin-bottom: 20px; }
+  li::marker { color: var(--gold); font-weight: 700; }
+  p { margin: 0 0 10px; }
+  small { display: block; color: #aaa; font-size: 14px; margin-top: 8px; }
+  button { font: inherit; font-weight: 700; width: 100%; padding: 9px 14px; border: 0; border-radius: 4px; background: var(--gold); color: #000; cursor: pointer; }
+  button:hover { background: var(--field); }
+  button:disabled { background: #444; color: #aaa; cursor: default; }
+  code { font: .92em Consolas, Menlo, monospace; color: #fff; }
+  progress { width: 100%; height: 8px; accent-color: var(--gold); }
+  #stage { position: relative; min-width: 0; min-height: 0; }
+  canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+  #status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 1rem; text-align: center; pointer-events: none; }
+  @media (max-width: 760px) {
+    html, body { height: auto; }
+    body { display: block; }
+    #stage { height: 92vh; height: 92dvh; }
+  }
+</style>
+</head>
+<body>
+<nav><b>TI-89 Titanium emulator</b><a href="index.html">Functions and examples</a><a href="https://github.com/dapperfu/TI-89">GitHub</a></nav>
+<aside>
+  <h1>Set up once</h1>
+  <ol>
+    <li>
+      <p>Download the <a href="https://education.ti.com/en/software/details/en/6633925F6176419197BF6CA051F5F7B4/89ti89tioperatingsystem.html" target="_blank" rel="noopener">TI-89 Titanium OS</a> from TI.</p>
+      <small>It is TI's software, so it is not included. Check that TI's licence covers your use: it limits use on emulators.</small>
+    </li>
+    <li>
+      <p><button id="os" disabled>Install the OS file…</button></p>
+      <small>Or drop the <code>.89u</code> file on the calculator. Then choose Replace.</small>
+    </li>
+    <li>
+      <p><button id="load" disabled>Load all programs</button></p>
+      <progress id="bar" hidden></progress>
+      <div id="say" role="status">Starting…</div>
+      <small>This happens by itself the first time TI's OS starts.</small>
+    </li>
+  </ol>
+  <p>Then try <code>me572\rotz(θ)</code> or <code>me365()</code>. Click the calculator and type on your keyboard.</p>
+  <small>Memory stays in this browser. Emulator: GPL-2.0-or-later, <a href="https://github.com/dapperfu/TI-89/tree/master/emulator">source</a>, <a href="emu/LICENSE.txt">licence</a>. Based on <a href="http://lpg.ticalc.org/prj_tiemu/">TiEmu</a> (<a href="https://github.com/debrouxl/tiemu">code</a>), with <a href="emu/PEDROM.txt">PedroM</a>.</small>
+</aside>
+<div id="stage">
+  <canvas id="calculator"></canvas>
+  <p id="status">Starting the calculator…</p>
+</div>
+<noscript>This calculator needs JavaScript and WebAssembly.</noscript>
+<script type="module">
+  import init, { openFile, status } from "./emu/titanium.js";
+
+  const PACK = "programs.titanium";
+  const DONE = "titanium-programs"; // Which pack this browser's calculator already has.
+  const $ = (id) => document.getElementById(id);
+  const packed = fetch(PACK).then(async (r) => {
+    if (!r.ok) throw new Error(`${PACK}: ${r.status}`);
+    return new Uint8Array(await r.arrayBuffer());
+  });
+  packed.catch(() => {}); // Reported when it is needed.
+  // Enough to notice that the programs were updated.
+  const version = (bytes) => String(bytes.reduce((h, b) => (Math.imul(h, 31) + b) | 0, bytes.length));
+
+  let loading = false; // Set from the request until the last program has arrived.
+  let started = false; // The calculator has reported programs since the request.
+  let problem = "";
+  // The calculator handles ?load= itself, then removes it from the address, so look only once.
+  const asked = new URLSearchParams(location.search).has("load");
+  let automatic = !asked;
+
+  async function load() {
+    loading = true;
+    started = false;
+    problem = "";
+    try {
+      openFile(PACK, await packed);
+    } catch (e) {
+      loading = false;
+      problem = `The programs could not be read (${e.message}).`;
+    }
+  }
+
+  async function loadIfNew() {
+    automatic = false;
+    const bytes = await packed.catch(() => null);
+    if (bytes && localStorage.getItem(DONE) !== version(bytes)) load();
+  }
+
+  async function show() {
+    const now = status();
+    const { os, ams, total, sent, failed } = now;
+    now.free();
+    if (!os) return;
+    const left = total - sent - failed.length;
+    if (left > 0) started = true;
+    if (loading && started && left === 0) {
+      loading = false;
+      if (failed.length === 0) localStorage.setItem(DONE, version(await packed));
+    }
+    if (!ams) {
+      // Another OS means an empty calculator, so TI's OS gets the programs again.
+      localStorage.removeItem(DONE);
+      automatic = !asked;
+    } else if (automatic) {
+      loadIfNew();
+    }
+    $("os").disabled = false;
+    $("load").disabled = !ams || left > 0 || loading;
+    $("bar").hidden = left === 0;
+    $("bar").max = total || 1;
+    $("bar").value = sent + failed.length;
+    $("say").textContent =
+      problem ||
+      (!ams ? `Running ${os}. The programs need TI's OS.`
+        : left > 0 ? `Loading ${sent + failed.length} of ${total}…`
+        : failed.length ? `${sent} loaded, ${failed.length} failed. ${failed[0]}`
+        : sent ? `${sent} programs loaded.`
+        : localStorage.getItem(DONE) ? `Running ${os}. The programs are loaded.`
+        : `Running ${os}.`);
+  }
+
+  $("load").onclick = load;
+  $("os").onclick = () => {
+    const input = Object.assign(document.createElement("input"), { type: "file", accept: ".89u,.tib,.rom,.img" });
+    input.onchange = async () => {
+      const [file] = input.files;
+      if (file) openFile(file.name, new Uint8Array(await file.arrayBuffer()));
+    };
+    input.click();
+  };
+
+  init().then(
+    () => setInterval(show, 250),
+    (e) => ($("status").textContent = `The calculator could not start: ${e.message ?? e}`),
+  );
+</script>
+</body>
+</html>
