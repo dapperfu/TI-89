@@ -8,20 +8,44 @@ Tested and written on TI-89 and TI-89 Titanium. Should work with TI-92 as well.
 
 ## Courses
 
-- [ME 365: Systems and Measurements](pdfs/me365.pdf)
-- [ME 572:  Design and Analysis of Robotic Manipulators](pdfs/me572.pdf)
-- [ME 575: Theory and Design of Control Systems](pdfs/me575.pdf)
+- [ME 365: Systems and Measurements](pdf/me365.pdf)
+- [ME 572:  Design and Analysis of Robotic Manipulators](pdf/me572.pdf)
+- [ME 575: Theory and Design of Control Systems](pdf/me575.pdf)
 - [STAT 514: Design of Experiments](http://www.stat.purdue.edu/~kuczek/stat514/)
 
-## Usage in a web browser
+## Screenshots
 
-The [emulator](emulator/) folder holds the source of a TI-89 Titanium that runs in the browser, a Rust port of TiEmu under the GPL (version 2 or later).
+| `rotx(θ)`: rotation about x (ME 572) | `dh(π/2,0,a,0)`: Denavit-Hartenberg matrix (ME 572) |
+| --- | --- |
+| <img src="docs/screens/me572/rotx/rotx.png" width="400" alt="rotx(θ) returning a 3 by 3 rotation matrix"> | <img src="docs/screens/me572/dh/dh.png" width="400" alt="dh(π/2,0,a,0) returning a 4 by 4 matrix"> |
+| **`gears()`: gears and springs (ME 452)** | **`me365()`: periodic signals menu (ME 365)** |
+| <img src="docs/screens/me452/gears/menu.png" width="400" alt="Gears menu of the gears program"> | <img src="docs/screens/me365/f8/menu.png" width="400" alt="Periodic signals menu of the me365 program"> |
 
-1. Download the TI-89 Titanium operating system from [TI's operating system page](https://education.ti.com/en/software/details/en/6633925F6176419197BF6CA051F5F7B4/89ti89tioperatingsystem.html). It belongs to Texas Instruments and is not included here.
-2. Serve the [docs](docs/) folder from a web server and open ```emu.html?load=programs.titanium```.
-3. Drop the ```.89u``` file on the calculator. All of the programs then load by themselves.
+The [function guide](https://dapperfu.github.io/TI-89/) has examples and screenshots for the rest.
 
-[programs.titanium](docs/programs.titanium) holds every program and function in this repository, and no operating system.
+## Usage
+
+Run the programs in your browser with the **[TI-89 Titanium emulator](https://dapperfu.github.io/TI-89/emu.html)**. It is compiled to WebAssembly, so there is nothing to install.
+
+1. Download the TI-89 Titanium operating system (```.89u```) from [TI's operating system page](https://education.ti.com/en/software/details/en/6633925F6176419197BF6CA051F5F7B4/89ti89tioperatingsystem.html). It belongs to Texas Instruments and is not included here.
+2. Open the [emulator](https://dapperfu.github.io/TI-89/emu.html) and drop the ```.89u``` file on the calculator, then choose Replace.
+3. All of the programs load by themselves. Try ```me572\rotz(θ)``` or ```me365()```.
+
+The calculator's memory is kept in your browser, so you only set it up once.
+
+The source is in [emulator](emulator/), a Rust port of TiEmu under the GPL (version 2 or later).
+
+## Reading the programs
+
+The [ti89-unicode](ti89-unicode/) folder has the programs as plain Unicode text, with symbols such as →, θ and ᵀ as they appear in the calculator's program editor. You can read them on GitHub without a calculator:
+
+- ME 365: [me365](ti89-unicode/me365.txt)
+- ME 452: [brng](ti89-unicode/me452/brng.txt), [fatigue](ti89-unicode/me452/fatigue.txt), [gears](ti89-unicode/me452/gears.txt)
+- [ME 572](ti89-unicode/me572/), such as [rotx](ti89-unicode/me572/rotx.txt) and [dh](ti89-unicode/me572/dh.txt)
+- [ME 575](ti89-unicode/me575/)
+- [STAT 514](ti89-unicode/stat514/)
+
+```traj```, ```rφ``` and ```pφ``` from ME 572 have no text version yet. [ti89_unicode.py](ti89-unicode/ti89_unicode.py) makes these files from TI-GraphLink ```.TXT``` exports.
 
 ## Usage on Android
 
